@@ -1,0 +1,114 @@
+### user registration
+POST http://localhost:4000/user-api/users 
+Content-Type: application/json
+
+{
+    "firstName":"Manasa",
+    "lastName":"Baikani",
+    "email":"manasa@gmail.com",
+    "password":"1234",
+    "profileImageUrl":"https://example.com/avathars/user.png"
+
+}
+
+###author registration
+POST http://localhost:4000/author-api/users 
+Content-Type: application/json
+
+{
+    "firstName":"Manas",
+    "lastName":"Bykani",
+    "email":"manasa12@gmail.com",
+    "password":"12345",
+    "profileImageUrl":"https://example.com/avathars/user.png"
+}
+
+### user authentication
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{   
+    "email":"manasa@gmail.com",
+    "password":"1234",
+    "role":"USER"
+}
+
+### author authentication
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{   
+    "email":"manasa12@gmail.com",
+    "password":"12345",
+    "role":"AUTHOR"
+}
+
+###create article
+POST http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "author":"69897f647dd07f566bfe27a7",
+    "title":"test1",
+    "category":"programming",
+    "content":"test1 content created"
+}
+
+###get article
+GET http://localhost:4000/author-api/articles/69897f647dd07f566bfe27a7
+
+###update article(AUTHOR)
+PUT http://localhost:4000/author-api/articles
+Content-Type: application/json
+
+{
+    "articleId":"6989af2a578afe54ae26bac7",
+    "author":"69897f647dd07f566bfe27a7",
+    "title":"test1 article",
+    "category":"programming",
+    "content":"content of test1 article updated"
+}
+
+
+###read all articles
+GET http://localhost:4000/user-api/articles
+
+
+### add comments
+PUT http://localhost:4000/user-api/articles/6989af2a578afe54ae26bac7
+Content-Type: application/json
+
+{
+    "author":"69897f647dd07f566bfe27a7",
+    "comment":"good"
+}
+
+
+###delete Article
+PUT http://localhost:4000/author-api/articles/69897f647dd07f566bfe27a7
+
+###logout
+GET http://localhost:4000/common-api/logout
+
+
+###Admin login
+POST http://localhost:4000/common-api/login
+
+###Admin blocking user
+PUT http://localhost:4000/admin-api/block/69896b86fe12c1c13119817e
+
+###Admin unblocking user
+PUT http://localhost:4000/admin-api/unblock/69896b86fe12c1c13119817e
+
+###Change password
+PUT http://localhost:4000/common-api/change-password
+Content-Type: application/json
+
+{
+    "email":"manasa@gmail.com",
+    "oldpassword":"1234",
+    "newpassword":"manasa@12345"
+}
+
+###Test res
+GET http://localhost:4000/test
